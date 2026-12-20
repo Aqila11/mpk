@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MPK 91</title>
+    <title>MPK 91 | Aspirasi Siswa</title>
     <link rel="stylesheet" href="./assets/" />
     <!-- css -->
     <link rel="stylesheet" href="assets/css/style.css" />
@@ -22,43 +22,64 @@
     <div class="navbar">
       <div class="container">
         <div class="navbar-logo">
-          <img src="./assets/images/icons/LOGO MPK (1).png" />
+          <img src="./assets/images/icons/LOGO MPK (1).png" alt="Logo MPK 91" />
         </div>
         <div class="navbar-judul">
           <p>MPK 91</p>
           <p class="subjudul">Majelis Permusyawaratan Kela</p>
         </div>
         <div class="navbar-link">
-          <ul>
-            <li><a class="utama" href="#">Beranda</a></li>
+          <ul id="primary-navigation">
+            <li><a class="utama" href="#beranda">Beranda</a></li>
             <li><a class="utama" href="#tentang">Tentang</a></li>
-            <li><a class="utama" href="#divisi">Divisi</a></li>
-            <li>
-              <a class="utama" href="#kotak-suara"
-                ><marquee loop="0" scrollamount="8">Kotak Suara</marquee></a
-              >
-            </li>
+            <li><a class="utama" href="#aspirasition">Kotak Aspirasi</a></li>
           </ul>
         </div>
-        <!-- hamburger menu -->
         <div class="nav-ex">
-          <a href="#" id="hamburger-menu"> <i data-feather="menu"></i> </a>
+          <button
+            type="button"
+            id="hamburger-menu"
+            aria-label="Buka menu"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+          >
+            <i data-feather="menu" aria-hidden="true"></i>
+            <span class="menu-label">Menu</span>
+          </button>
         </div>
       </div>
     </div>
     <!-- hero section -->
     <div class="hero">
-      <section class="first">
-        <img src="./assets/images/background/main1.jpg" />
+      <section class="first" id="beranda" aria-labelledby="hero-title">
         <div class="first-sub">
-          <h1>Suarakan Aspirasimu</h1>
-          <p>
-            Website ini dibuat untuk mempermudah komunikasi antara anggota MPK
-            91 dan siswa-siswi SMAN 1 Garut. Disini kalian bisa melihat
-            informasi mengenai MPK 91, divisi-divisi yang ada, dan juga kotak
-            suara untuk memberikan aspirasi kalian.
-          </p>
-          <a href="#KotakSuara" class="btn">Berikan Masukan</a>
+          <div class="hero-copy">
+            <h1 id="hero-title">Suarakan Aspirasimu</h1>
+            <p>
+              Sampaikan ide atau masukanmu kepada MPK 91 melalui ruang aspirasi
+              ini.
+            </p>
+          </div>
+          <form
+            class="aspirasi-form"
+            aria-describedby="aspirasi-status"
+            id="aspirasition"
+          >
+            <label for="aspirasi-field">Tulis aspirasimu</label>
+            <textarea
+              id="aspirasi-field"
+              name="aspirasi"
+              rows="2"
+              placeholder="Ceritakan hal yang ingin kamu sampaikan..."
+            ></textarea>
+            <div class="form-footer">
+              <p id="aspirasi-status">
+                Pengiriman belum tersedia. Aspirasi yang ditulis di sini tidak
+                akan tersimpan atau terkirim.
+              </p>
+              <button type="button" disabled>Kirim aspirasi</button>
+            </div>
+          </form>
         </div>
       </section>
       <!-- main -->

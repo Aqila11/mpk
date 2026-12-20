@@ -5,20 +5,36 @@
 
 feather.replace();
 
-// toggle
 const navbarLink = document.querySelector(".navbar-link");
-// klik
-document.querySelector("#hamburger-menu").onclick = (e) => {
-  e.preventDefault();
-  navbarLink.classList.toggle("active");
+const menuButton = document.querySelector("#hamburger-menu");
+const menuLabel = menuButton.querySelector(".menu-label");
+
+const setMenuOpen = (isOpen) => {
+  navbarLink.classList.toggle("active", isOpen);
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
+  menuLabel.textContent = isOpen ? "Tutup" : "Menu";
 };
 
-const hamburger = document.querySelector("#hamburger-menu");
+menuButton.addEventListener("click", () => {
+  setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+});
 
-document.addEventListener("click", function (e) {
-  if (!hamburger.contains(e.target) && !navbarLink.contains(e.target)) {
-    navbarLink.classList.remove("active");
+document.addEventListener("click", (event) => {
+  if (!menuButton.contains(event.target) && !navbarLink.contains(event.target)) {
+    setMenuOpen(false);
   }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setMenuOpen(false);
+    menuButton.focus();
+  }
+});
+
+navbarLink.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenuOpen(false));
 });
 
 // navbar scroll
