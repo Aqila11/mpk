@@ -84,7 +84,7 @@
               placeholder="Ceritakan hal yang ingin kamu sampaikan..."
             ></textarea>
             <div class="form-footer">
-              <p id="aspirasi-status">Aspirasimu Akan Kami Tindak Lanjuti</p>
+              <p id="aspirasi-status">Aspirasimu akan kami tindak lanjuti</p>
               <button type="button" disabled>Kirim aspirasi</button>
             </div>
           </form>
@@ -173,7 +173,7 @@
               </p>
             </div>
             <p class="activity-gallery__hint">
-              Geser halaman atau geser foto ke samping
+              Klik foto untuk membuka album, atau geser ke samping
             </p>
           </div>
           <div
@@ -185,55 +185,211 @@
           >
             <ul class="activity-gallery__track">
               <li class="activity-gallery__item">
-                <figure>
-                  <img
-                    src="./assets/images/background/main1.jpg"
-                    alt="Foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
-                    width="2048"
-                    height="942"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>Dokumentasi MPK 91</figcaption>
+                <figure
+                  class="activity-gallery__card"
+                  data-title="Dokumentasi MPK 91"
+                >
+                  <button
+                    type="button"
+                    class="activity-gallery__trigger"
+                    aria-haspopup="dialog"
+                    aria-controls="gallery-lightbox"
+                    aria-label="Buka album Dokumentasi MPK 91, 3 foto"
+                  >
+                    <img
+                      class="activity-gallery__cover"
+                      src="./assets/images/background/main1.jpg"
+                      alt="Foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                      
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="activity-gallery__count">3 foto</span>
+                    <span class="activity-gallery__title"
+                      >Dokumentasi MPK 91</span
+                    >
+                  </button>
+                  <div class="activity-gallery__photos" hidden>
+                    <img
+                      src="./assets/images/contents/Screenshot 2026-06-21 120342.png"
+                      alt="Bagian kiri foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                     
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <img
+                      src="./assets/images/background/main1.jpg"
+                      alt="Bagian kanan foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                      
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </figure>
               </li>
               <li class="activity-gallery__item activity-gallery__item--left">
-                <figure>
-                  <img
-                    src="./assets/images/background/main1.jpg"
-                    alt="Potongan kiri dari foto kelompok MPK 91, digunakan sementara untuk pratinjau galeri."
-                    width="2048"
-                    height="942"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>Dokumentasi MPK 91</figcaption>
+                <figure
+                  class="activity-gallery__card"
+                  data-title="Dokumentasi MPK 91"
+                >
+                  <button
+                    type="button"
+                    class="activity-gallery__trigger"
+                    aria-haspopup="dialog"
+                    aria-controls="gallery-lightbox"
+                    aria-label="Buka album Dokumentasi MPK 91, 3 foto"
+                  >
+                    <img
+                      class="activity-gallery__cover"
+                      src="./assets/images/background/main1.jpg"
+                      alt="Potongan kiri dari foto kelompok MPK 91, digunakan sementara untuk pratinjau galeri."
+                      
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="activity-gallery__count">3 foto</span>
+                    <span class="activity-gallery__title"
+                      >Dokumentasi MPK 91</span
+                    >
+                  </button>
+                  <div class="activity-gallery__photos" hidden>
+                    <img
+                      src="./assets/images/background/main1.jpg"
+                      alt="Foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                    
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <img
+                      src="./assets/images/background/main1.jpg"
+                      alt="Bagian kanan foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                      
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </figure>
               </li>
               <li class="activity-gallery__item activity-gallery__item--right">
-                <figure>
-                  <img
-                    src="./assets/images/background/main1.jpg"
-                    alt="Potongan kanan dari foto kelompok MPK 91, digunakan sementara untuk pratinjau galeri."
-                    width="2048"
-                    height="942"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>Dokumentasi MPK 91</figcaption>
+                <figure
+                  class="activity-gallery__card"
+                  data-title="Dokumentasi MPK 91"
+                >
+                  <button
+                    type="button"
+                    class="activity-gallery__trigger"
+                    aria-haspopup="dialog"
+                    aria-controls="gallery-lightbox"
+                    aria-label="Buka album Dokumentasi MPK 91, 3 foto"
+                  >
+                    <img
+                      class="activity-gallery__cover"
+                      src="./assets/images/background/main1.jpg"
+                      alt="Potongan kanan dari foto kelompok MPK 91, digunakan sementara untuk pratinjau galeri."
+                      
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="activity-gallery__count">3 foto</span>
+                    <span class="activity-gallery__title"
+                      >Dokumentasi MPK 91</span
+                    >
+                  </button>
+                  <div class="activity-gallery__photos" hidden>
+                    <img
+                      src="./assets/images/background/main1.jpg"
+                      alt="Foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                      
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <img
+                      src="./assets/images/background/main1.jpg"
+                      alt="Bagian kiri foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                     
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </figure>
               </li>
               <li class="activity-gallery__item">
-                <figure>
-                  <img
-                    src="./assets/images/background/main1.jpg"
-                    alt="Foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
-                    width="2048"
-                    height="942"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>Dokumentasi MPK 91</figcaption>
+                <figure
+                  class="activity-gallery__card"
+                  data-title="Dokumentasi MPK 91"
+                >
+                  <button
+                    type="button"
+                    class="activity-gallery__trigger"
+                    aria-haspopup="dialog"
+                    aria-controls="gallery-lightbox"
+                    aria-label="Buka album Dokumentasi MPK 91, 3 foto"
+                  >
+                    <img
+                      class="activity-gallery__cover"
+                      src="./assets/images/background/main1.jpg"
+                      alt="Foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                      ="Dokumentasi MPK 91"
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="activity-gallery__count">3 foto</span>
+                    <span class="activity-gallery__title"
+                      >Dokumentasi MPK 91</span
+                    >
+                  </button>
+                  <div class="activity-gallery__photos" hidden>
+                    <img
+                      src="./assets/images/contents/Screenshot 2026-06-21 120342.png"
+                      alt="Bagian kanan foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                      kanan dokumentasi MPK 91"
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <img
+                      src="./assets/images/background/main1.jpg"
+                      alt="Bagian kiri foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
+                       MPK 91"
+                      data-position="center"
+                      width="2048"
+                      height="942"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </figure>
               </li>
             </ul>
@@ -241,5 +397,113 @@
         </section>
       </section>
     </div>
+    <dialog
+      class="gallery-lightbox"
+      id="gallery-lightbox"
+      aria-labelledby="gallery-lightbox-title"
+    >
+      <div class="gallery-lightbox__header">
+        <div class="gallery-lightbox__heading">
+          <h2 id="gallery-lightbox-title">Dokumentasi MPK 91</h2>
+          <p
+            class="gallery-lightbox__counter"
+            id="gallery-lightbox-counter"
+            aria-hidden="true"
+          >
+            1 / 3
+          </p>
+        </div>
+        <button
+          type="button"
+          class="gallery-lightbox__close"
+          id="gallery-lightbox-close"
+        >
+          <span>Tutup</span>
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="gallery-lightbox__body">
+        <figure class="gallery-lightbox__stage">
+          <div class="gallery-lightbox__frame">
+            <img
+              class="gallery-lightbox__image"
+              id="gallery-lightbox-image"
+              src="./assets/images/background/main1.jpg"
+              alt="Foto kelompok MPK 91 di aula sekolah."
+              width="2048"
+              height="942"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+            <button
+              type="button"
+              class="gallery-lightbox__nav gallery-lightbox__nav--prev"
+              id="gallery-lightbox-prev"
+              aria-label="Foto sebelumnya"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="gallery-lightbox__nav gallery-lightbox__nav--next"
+              id="gallery-lightbox-next"
+              aria-label="Foto berikutnya"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </figure>
+        <div
+          class="gallery-lightbox__thumbs"
+          id="gallery-lightbox-thumbs"
+          role="group"
+          aria-label="Pilih foto dalam album"
+        ></div>
+        <p
+          class="gallery-lightbox__status"
+          id="gallery-lightbox-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </div>
+    </dialog>
   </body>
 </html>

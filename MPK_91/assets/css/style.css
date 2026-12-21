@@ -171,7 +171,7 @@ textarea:focus-visible {
 }
 .navbar-link ul li a {
   color: var(--txt);
-  font-family: var(--font-mono);
+  font-family: var(--font-inter);
   font-size: 1rem;
   transition:
     0.3s,
@@ -402,6 +402,7 @@ textarea:focus-visible {
 .first .hero-copy p {
   max-width: 48rem;
   margin-top: 1rem;
+  font-family: var(--font-inter);
   color: #403832;
   font-size: clamp(1rem, 1.5vw, 1.2rem);
   line-height: 1.6;
@@ -413,6 +414,7 @@ textarea:focus-visible {
   border-radius: 1rem;
   background: #f3eee6;
   color: var(--txt2);
+  font-family: var(--font-inter);
 }
 .aspirasi-form label {
   display: block;
@@ -547,7 +549,7 @@ textarea:focus-visible {
   width: 100%;
   max-width: 650px;
   height: auto;
-  border-radius: 1rem;
+  border-radius: 20px;
 }
 .tentang .tentang-judul {
   display: flex;
@@ -750,22 +752,30 @@ textarea:focus-visible {
   .navbar-link.active ul {
     display: flex;
     flex-direction: column;
-    position: absolute;
-    top: 80px;
+    position: fixed;
+    top: 450px;
+    left: 0;
     right: 0;
-    width: min(14rem, calc(100vw - 2rem));
-    max-height: calc(100dvh - 96px);
-    overflow-y: auto;
+    bottom: 0;
+    width: 100%;
+    max-height: 70%;
+    overflow-y: hidden;
     background-color: var(--primary);
-    padding: 0.5rem 0;
-    gap: 0.5rem;
+    /* padding: 0.5rem 0; */
+    gap: 0;
     z-index: 100;
-    border-radius: 0.75rem;
+    border-radius: 20px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-    transition: top 0.4s ease;
   }
   .navbar.scrolled .navbar-link.active ul {
-    top: 72px;
+    top: 75px;
+  }
+  .navbar:not(.scrolled) .navbar-link.active ul a {
+    color: var(--txt);
+  }
+  .navbar:not(.scrolled) .navbar-link.active ul a:hover,
+  .navbar:not(.scrolled) .navbar-link.active ul a:active {
+    color: var(--prim);
   }
   .navbar .navbar-link a {
     display: block;
@@ -834,7 +844,7 @@ textarea:focus-visible {
     text-align: center;
   }
   .tentang-head {
-    padding: 3rem 2rem 0;
+    padding: 3rem 3rem 0;
   }
   .tentang-head h1 {
     font-size: 2rem;
@@ -862,13 +872,16 @@ textarea:focus-visible {
     min-width: 90px;
   }
   .anggota h1 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
   }
   .anggota p {
-    font-size: 0.9rem;
+    font-size: 0.7rem;
   }
 }
 @media (max-width: 425px) {
+  .navbar-link.active ul {
+    top: 400px;
+  }
   .main .aspirasi {
     max-height: none;
     height: auto;
@@ -961,6 +974,7 @@ textarea:focus-visible {
   color: #fff;
   background: #4f0202;
   height: 50rem;
+  width: 100%;
 }
 
 .activity-gallery__heading {
@@ -1052,7 +1066,62 @@ textarea:focus-visible {
   object-position: 78% center;
 }
 
-.activity-gallery__item figcaption {
+.activity-gallery__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: #fff;
+  background: #2e0101;
+  font: inherit;
+  text-align: left;
+}
+
+.activity-gallery__trigger img {
+  transition: transform 0.45s ease;
+}
+
+.activity-gallery__trigger:hover img,
+.activity-gallery__trigger:focus-visible img {
+  transform: scale(1.035);
+}
+
+.activity-gallery__trigger:active img {
+  transform: scale(1.01);
+}
+
+.activity-gallery__trigger:focus-visible {
+  outline: 3px solid var(--prim);
+  outline-offset: -3px;
+}
+
+.activity-gallery__trigger:hover .activity-gallery__title,
+.activity-gallery__trigger:focus-visible .activity-gallery__title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25rem;
+}
+
+.activity-gallery__count {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.35rem;
+  color: #fff;
+  background: rgba(28, 0, 0, 0.82);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.activity-gallery__title {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -1096,7 +1165,6 @@ textarea:focus-visible {
   .activity-gallery {
     padding: 6rem 0 2.5rem;
   }
-
   .activity-gallery__heading {
     align-items: flex-start;
     flex-direction: column;
@@ -1121,8 +1189,333 @@ textarea:focus-visible {
   }
 }
 
+.gallery-lightbox-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.gallery-lightbox {
+  width: min(64rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: #fff;
+  background: #3c0101;
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 1.5rem 4rem rgba(15, 0, 0, 0.6);
+}
+
+.gallery-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-lightbox::backdrop {
+  background: rgba(18, 0, 0, 0.82);
+}
+
+.gallery-lightbox__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.gallery-lightbox__heading {
+  min-width: 0;
+}
+
+.gallery-lightbox__heading h2 {
+  color: #fff;
+  font-family: var(--font-archivo);
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.gallery-lightbox__counter {
+  margin-top: 0.3rem;
+  color: var(--prim);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.gallery-lightbox__close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gallery-lightbox__close svg {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.gallery-lightbox__close:hover {
+  color: #1c0000;
+  background-color: var(--prim);
+  border-color: var(--prim);
+}
+
+.gallery-lightbox__close:active {
+  color: #1c0000;
+  background-color: #f1e4dc;
+  border-color: #f1e4dc;
+}
+
+.gallery-lightbox__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  justify-content: center;
+}
+
+.gallery-lightbox__stage {
+  margin-left: 25%;
+  margin-right: 25%;
+  min-width: 0;
+}
+
+.gallery-lightbox__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 54dvh;
+  overflow: hidden;
+  background: #1c0000;
+  border-radius: 0.65rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.gallery-lightbox__frame:active {
+  cursor: grabbing;
+}
+
+.gallery-lightbox__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gallery-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: #fff;
+  background: rgba(28, 0, 0, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gallery-lightbox__nav svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.gallery-lightbox__nav--prev {
+  left: 0.75rem;
+}
+
+.gallery-lightbox__nav--next {
+  right: 0.75rem;
+}
+
+.gallery-lightbox__nav:hover {
+  color: #1c0000;
+  background-color: var(--prim);
+  border-color: var(--prim);
+}
+
+.gallery-lightbox__nav:active {
+  color: #1c0000;
+  background-color: #f1e4dc;
+  border-color: #f1e4dc;
+}
+
+.gallery-lightbox__nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gallery-lightbox__thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  overflow-x: auto;
+  scrollbar-color: var(--prim) #3c0101;
+  scrollbar-width: thin;
+}
+
+.gallery-lightbox__thumb {
+  flex: 0 0 auto;
+  width: 4.5rem;
+  height: 3rem;
+  padding: 0;
+  overflow: hidden;
+  background: #1c0000;
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  opacity: 0.58;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gallery-lightbox__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.gallery-lightbox__thumb:hover {
+  opacity: 0.9;
+}
+
+.gallery-lightbox__thumb[aria-current="true"] {
+  border-color: var(--prim);
+  opacity: 1;
+}
+
+.gallery-lightbox__close:focus-visible,
+.gallery-lightbox__nav:focus-visible,
+.gallery-lightbox__thumb:focus-visible {
+  outline: 3px solid #f1e4dc;
+  outline-offset: 3px;
+}
+
+.gallery-lightbox__thumb:focus-visible {
+  outline-offset: 1px;
+}
+
+.gallery-lightbox__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .gallery-lightbox {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 0.75rem;
+  }
+
+  .gallery-lightbox__header {
+    gap: 0.6rem;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .gallery-lightbox__heading h2 {
+    font-size: 1.05rem;
+  }
+
+  .gallery-lightbox__close {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .gallery-lightbox__body {
+    gap: 0.65rem;
+    padding: 0.75rem 0.75rem 1rem;
+  }
+
+  .gallery-lightbox__stage {
+    margin-left: 0;
+    margin-right: 0.5rem;
+  }
+
+  .gallery-lightbox__frame {
+    aspect-ratio: 4 / 3;
+    max-height: 48dvh;
+    border-radius: 0.5rem;
+  }
+
+  .gallery-lightbox__nav--prev {
+    left: 0.5rem;
+  }
+
+  .gallery-lightbox__nav--next {
+    right: 0.5rem;
+  }
+
+  .gallery-lightbox__caption {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+
+  .gallery-lightbox__thumbs {
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .activity-gallery__viewport {
     scroll-behavior: auto;
+  }
+
+  .activity-gallery__trigger img,
+  .gallery-lightbox__close,
+  .gallery-lightbox__nav,
+  .gallery-lightbox__thumb {
+    transition-duration: 0.01ms !important;
+  }
+
+  .activity-gallery__trigger:hover img,
+  .activity-gallery__trigger:focus-visible img,
+  .activity-gallery__trigger:active img {
+    transform: none;
   }
 }
