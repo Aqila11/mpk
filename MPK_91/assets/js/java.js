@@ -5,6 +5,24 @@
 
 feather.replace();
 
+const heroSection = document.querySelector(".hero .first");
+const motionToggle = document.querySelector("#motion-toggle");
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (heroSection && motionToggle) {
+  motionToggle.addEventListener("click", () => {
+    const isPaused = heroSection.classList.toggle("motion-paused");
+    motionToggle.textContent = isPaused
+      ? "Lanjutkan gerak latar"
+      : "Jeda gerak latar";
+  });
+
+  reducedMotionPreference.addEventListener("change", () => {
+    heroSection.classList.remove("motion-paused");
+    motionToggle.textContent = "Jeda gerak latar";
+  });
+}
+
 const navbarLink = document.querySelector(".navbar-link");
 const menuButton = document.querySelector("#hamburger-menu");
 const menuLabel = menuButton.querySelector(".menu-label");

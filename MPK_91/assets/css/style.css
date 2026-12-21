@@ -281,13 +281,158 @@ textarea:focus-visible {
 .hero .first::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1.5rem;
   z-index: 0;
-  background-color: var(--primary);
+  background-color: #4f0202;
   clip-path: polygon(100% 0, 100% 100%, 68% 100%, 84% 60%);
   pointer-events: none;
 }
-/* 4f0202 */
+.aspirasi-letters {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aspirasi-letter {
+  position: absolute;
+  width: clamp(38px, 3.8vw, 52px);
+  aspect-ratio: 0.72;
+  border: 1px solid rgba(102, 3, 3, 0.42);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 10px,
+      rgba(102, 3, 3, 0.16) 10px 11px,
+      transparent 11px 16px
+    ) 7px 17px / calc(100% - 14px) calc(100% - 24px) no-repeat,
+    #fffaf0;
+  box-shadow: 0 5px 12px rgba(49, 0, 0, 0.12);
+}
+.aspirasi-letter::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 12px;
+  height: 12px;
+  border-left: 1px solid rgba(102, 3, 3, 0.28);
+  border-bottom: 1px solid rgba(102, 3, 3, 0.28);
+  background: #e6d9b7;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.aspirasi-letter.letter-one {
+  top: 24%;
+  left: 7%;
+}
+.aspirasi-letter.letter-two {
+  top: 18%;
+  right: 9%;
+  width: clamp(34px, 3.2vw, 44px);
+  background-color: #e6d9b7;
+}
+.aspirasi-letter.letter-three {
+  right: 5%;
+  bottom: 18%;
+  width: clamp(32px, 2.9vw, 40px);
+}
+
+@keyframes aspiration-plane-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, -8px, 0) scale(1.02);
+  }
+}
+
+@keyframes aspiration-letter-one {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-9deg);
+  }
+  50% {
+    transform: translate3d(15px, -22px, 0) rotate(2deg);
+  }
+}
+
+@keyframes aspiration-letter-two {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(10deg);
+  }
+  50% {
+    transform: translate3d(-18px, -16px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes aspiration-letter-three {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(-12px, -24px, 0) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .first::before {
+    animation: aspiration-plane-drift 14s ease-in-out infinite;
+  }
+  .aspirasi-letter.letter-one {
+    animation: aspiration-letter-one 13s ease-in-out infinite;
+  }
+  .aspirasi-letter.letter-two {
+    animation: aspiration-letter-two 16s ease-in-out -5s infinite;
+  }
+  .aspirasi-letter.letter-three {
+    animation: aspiration-letter-three 14s ease-in-out -8s infinite;
+  }
+  .hero .first.motion-paused::before,
+  .hero .first.motion-paused .aspirasi-letter {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (max-width: 768px) {
+  .aspirasi-letters {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+}
+
+.motion-toggle {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--primary);
+  border-radius: 0.45rem;
+  color: var(--primary);
+  background: #f3eee6;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.motion-toggle:hover {
+  background: #ded6c9;
+}
+.motion-toggle:active {
+  background: #d1c7c3;
+}
 .first .first-sub {
   position: relative;
   z-index: 1;
@@ -663,6 +808,13 @@ textarea:focus-visible {
   .navbar.scrolled .navbar-link.active ul {
     top: 72px;
   }
+  .navbar:not(.scrolled) .navbar-link.active ul a {
+    color: var(--txt);
+  }
+  .navbar:not(.scrolled) .navbar-link.active ul a:hover,
+  .navbar:not(.scrolled) .navbar-link.active ul a:active {
+    color: var(--prim);
+  }
   .navbar .navbar-link a {
     display: block;
     margin: 1.7rem;
@@ -697,17 +849,29 @@ textarea:focus-visible {
   }
   /* aspirasi */
   .main .aspirasi {
-    max-height: 25vh;
+    width: 100%;
+    max-height: none;
+    height: auto;
+    overflow-y: visible;
+    padding: 2.5rem 1rem;
+    gap: 1.25rem;
+
     img {
-      width: 70%;
-      max-width: 330px;
+      display: block;
+      width: min(100%, 560px);
+      max-width: 100%;
       height: auto;
-      border-radius: 10px;
+      object-fit: contain;
+      border-radius: 12px;
     }
+
     h1 {
-      font-size: 1.6rem;
+      width: 100%;
+      font-size: clamp(1.35rem, 5vw, 1.6rem);
+      line-height: 1.2;
       text-align: center;
-      padding: 1rem 0rem;
+      letter-spacing: 2px;
+      padding: 0;
     }
   }
   /* tentang */
@@ -754,16 +918,23 @@ textarea:focus-visible {
 }
 @media (max-width: 425px) {
   .main .aspirasi {
-    max-height: 65vh;
+    max-height: none;
+    height: auto;
+    overflow-y: visible;
+    padding: 2rem 0.75rem;
+
     img {
-      max-width: 280px;
+      width: 100%;
+      max-width: 100%;
     }
+
     h1 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
     }
   }
   .hero .first {
-    padding: 7rem 1rem 3rem;
+    padding: 7rem 1rem 4.5rem;
   }
   .hero .first::before {
     clip-path: polygon(100% 0, 100% 100%, 87% 100%, 97% 74%);
