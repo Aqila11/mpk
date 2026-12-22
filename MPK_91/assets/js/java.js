@@ -5,6 +5,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 feather.replace();
 
+// fade section besar saat masuk viewport
+const fadeSections = document.querySelectorAll("[data-fade]");
+
+if (fadeSections.length) {
+  const fadeObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+  );
+
+  fadeSections.forEach((section) => fadeObserver.observe(section));
+}
+
 const heroSection = document.querySelector(".hero .first");
 const motionToggle = document.querySelector("#motion-toggle");
 const reducedMotionPreference = window.matchMedia(
@@ -97,7 +118,10 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
+  if (
+    event.key === "Escape" &&
+    menuButton.getAttribute("aria-expanded") === "true"
+  ) {
     setMenuOpen(false);
     menuButton.focus();
   }
@@ -425,4 +449,73 @@ if (activityGallery) {
       }
     });
   }
+}
+
+// Papan Informasi: satu dialog dipakai untuk semua berita.
+const newsDialog = document.querySelector("#news-dialog");
+const newsTriggers = document.querySelectorAll("[data-news-open]");
+
+if (newsDialog && newsTriggers.length) {
+  const newsScroll = newsDialog.querySelector("#news-dialog-scroll");
+  const newsClose = newsDialog.querySelector("#news-dialog-close");
+  let activeNewsTrigger = null;
+
+  const openNews = (trigger) => {
+    const template = document.getElementById(trigger.dataset.newsOpen);
+    if (!template) {
+      return;
+    }
+
+    activeNewsTrigger = trigger;
+    newsScroll.replaceChildren(template.content.cloneNode(true));
+
+    newsScroll.querySelectorAll(".news-article__figure").forEach((figure) => {
+      const image = figure.querySelector("img");
+      if (image && image.height > image.width) {
+        figure.classList.add("is-portrait");
+      }
+    });
+
+    if (!newsDialog.open) {
+      newsDialog.showModal();
+    }
+
+    document.documentElement.classList.add("news-dialog-open");
+    newsScroll.scrollTop = 0;
+    newsScroll.focus({ preventScroll: true });
+  };
+
+  newsTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => openNews(trigger));
+  });
+
+  newsClose.addEventListener("click", () => newsDialog.close());
+
+  newsDialog.addEventListener("click", (event) => {
+    if (event.target !== newsDialog) {
+      return;
+    }
+
+    const bounds = newsDialog.getBoundingClientRect();
+    const isInside =
+      event.clientX >= bounds.left &&
+      event.clientX <= bounds.right &&
+      event.clientY >= bounds.top &&
+      event.clientY <= bounds.bottom;
+
+    if (!isInside) {
+      newsDialog.close();
+    }
+  });
+
+  newsDialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("news-dialog-open");
+    newsScroll.replaceChildren();
+
+    const triggerToFocus = activeNewsTrigger;
+    activeNewsTrigger = null;
+    if (triggerToFocus) {
+      triggerToFocus.focus({ preventScroll: true });
+    }
+  });
 }

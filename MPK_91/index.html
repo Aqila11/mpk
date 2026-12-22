@@ -57,7 +57,7 @@
     </div>
     <!-- hero section -->
     <div class="hero">
-      <section class="first" id="beranda" aria-labelledby="hero-title">
+      <section class="first" id="beranda" aria-labelledby="hero-title" data-fade>
         <div class="aspirasi-letters" aria-hidden="true">
           <span class="aspirasi-letter letter-one"></span>
           <span class="aspirasi-letter letter-two"></span>
@@ -92,21 +92,226 @@
       </section>
       <!-- main -->
       <section class="main">
-        <!-- aspirasi -->
-        <div class="aspirasi">
-          <h1>Aspirasi Terbaru</h1>
-          <img
-            src="./assets/images/contents/Screenshot 2026-06-21 120342.png"
-            alt=""
-            width="1824"
-            height="1026"
-          />
-        </div>
+        <!-- papan informasi -->
+        <section
+          class="info-board"
+          id="informasi"
+          aria-labelledby="info-board-title"
+          data-fade
+        >
+          <div class="info-board__inner">
+            <header class="info-board__header">
+              <h2 id="info-board-title">Papan Informasi</h2>
+              <p>
+                Informasi terbaru
+              </p>
+            </header>
+            <div class="info-board__layout">
+              <article class="news-card news-card--lead">
+                <figure class="news-card__media">
+                  <img
+                    src="./assets/images/contents/porak.jpeg"
+                    alt="Poster PORAK 2026 bertuliskan Coming Soon dengan ilustrasi dua siswa dan perlengkapan olahraga."
+                    width="899"
+                    height="1599"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <div class="news-card__body">
+                  <p class="news-card__category">Pengumuman</p>
+                  <h3 class="news-card__title">PORAK 2026 segera hadir</h3>
+                  <p class="news-card__excerpt">
+                    Poster PORAK 2026 menampilkan dua siswa dengan ilustrasi
+                    olahraga dan musik.
+                  </p>
+                  <button
+                    type="button"
+                    class="news-card__open"
+                    data-news-open="news-porak"
+                    aria-haspopup="dialog"
+                    aria-controls="news-dialog"
+                    aria-label="Baca berita PORAK 2026 segera hadir"
+                  >
+                    Baca berita
+                  </button>
+                </div>
+              </article>
+              <div class="info-board__side">
+                <article class="news-card news-card--compact">
+                  <figure class="news-card__media">
+                    <img
+                      src="./assets/images/contents/berita/dokumentasi-luar-1.jpg"
+                      alt="Siswa berfoto bersama di halaman sekolah dengan latar pepohonan."
+                      width="1600"
+                      height="1067"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <div class="news-card__body">
+                    <p class="news-card__category">Dokumentasi</p>
+                    <h3 class="news-card__title">
+                      Kebersamaan siswa di halaman sekolah
+                    </h3>
+                    <p class="news-card__excerpt">
+                      Siswa berfoto bersama di bawah pepohonan halaman sekolah.
+                    </p>
+                    <button
+                      type="button"
+                      class="news-card__open"
+                      data-news-open="news-luar"
+                      aria-haspopup="dialog"
+                      aria-controls="news-dialog"
+                      aria-label="Baca berita Kebersamaan siswa di halaman sekolah"
+                    >
+                      Baca berita
+                    </button>
+                  </div>
+                </article>
+                <article class="news-card news-card--compact">
+                  <figure class="news-card__media">
+                    <img
+                      src="./assets/images/contents/berita/dokumentasi-aula.jpg"
+                      alt="Sejumlah siswa bersorak di dalam aula, salah satunya memegang megafon."
+                      width="1600"
+                      height="1067"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <div class="news-card__body">
+                    <p class="news-card__category">Dokumentasi</p>
+                    <h3 class="news-card__title">Sorak siswa di dalam aula</h3>
+                    <p class="news-card__excerpt">
+                      Siswa bersorak dan mengangkat tangan sambil memegang
+                      megafon di dalam aula.
+                    </p>
+                    <button
+                      type="button"
+                      class="news-card__open"
+                      data-news-open="news-aula"
+                      aria-haspopup="dialog"
+                      aria-controls="news-dialog"
+                      aria-label="Baca berita Sorak siswa di dalam aula"
+                    >
+                      Baca berita
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <template id="news-porak">
+            <article class="news-article">
+              <p class="news-article__category">Pengumuman</p>
+              <h2 id="news-dialog-title">PORAK 2026 segera hadir</h2>
+              <figure class="news-article__figure">
+                <img
+                  src="./assets/images/contents/porak.jpeg"
+                  alt="Poster PORAK 2026 bertuliskan Coming Soon dengan ilustrasi dua siswa dan perlengkapan olahraga."
+                  width="899"
+                  height="1599"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  Poster PORAK 2026 bertuliskan "COMING SOON".
+                </figcaption>
+              </figure>
+              <p>
+                Poster PORAK 2026 menampilkan dua siswa dengan ilustrasi bola,
+                raket, dan alat musik. Di bagian atas poster terdapat logo
+                sekolah dan MPK 91.
+              </p>
+              <p>
+                Tulisan "COMING SOON" di tengah poster menandai bahwa informasi
+                lengkap kegiatan ini belum diumumkan melalui poster.
+              </p>
+            </article>
+          </template>
+
+          <template id="news-luar">
+            <article class="news-article">
+              <p class="news-article__category">Dokumentasi</p>
+              <h2 id="news-dialog-title">
+                Kebersamaan siswa di halaman sekolah
+              </h2>
+              <figure class="news-article__figure">
+                <img
+                  src="./assets/images/contents/berita/dokumentasi-luar-1.jpg"
+                  alt="Siswa berfoto bersama di halaman sekolah dengan latar pepohonan."
+                  width="1600"
+                  height="1067"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  Siswa berfoto bersama di halaman sekolah dengan latar
+                  pepohonan dan atap gedung.
+                </figcaption>
+              </figure>
+              <p>
+                Sejumlah siswa berfoto bersama di halaman sekolah. Mereka
+                berpose menghadap kamera dengan latar pepohonan dan atap gedung
+                sekolah.
+              </p>
+              <figure class="news-article__figure">
+                <img
+                  src="./assets/images/contents/berita/dokumentasi-luar-2.jpg"
+                  alt="Siswa berfoto bersama sambil membentuk gestur tangan di halaman sekolah."
+                  width="1600"
+                  height="1067"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  Siswa berfoto bersama sambil membentuk gestur tangan di
+                  halaman sekolah.
+                </figcaption>
+              </figure>
+              <p>
+                Foto kedua memperlihatkan suasana yang sama dari sudut lain.
+                Sebagian siswa memberi gestur tangan ke arah kamera.
+              </p>
+            </article>
+          </template>
+
+          <template id="news-aula">
+            <article class="news-article">
+              <p class="news-article__category">Dokumentasi</p>
+              <h2 id="news-dialog-title">Sorak siswa di dalam aula</h2>
+              <figure class="news-article__figure">
+                <img
+                  src="./assets/images/contents/berita/dokumentasi-aula.jpg"
+                  alt="Sejumlah siswa bersorak di dalam aula, salah satunya memegang megafon."
+                  width="1600"
+                  height="1067"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  Sejumlah siswa bersorak dan mengangkat tangan di dalam aula.
+                  Salah satu siswa memegang megafon.
+                </figcaption>
+              </figure>
+              <p>
+                Di dalam aula, sejumlah siswa bersorak sambil mengangkat tangan.
+                Salah satu siswa memegang megafon di tengah kerumunan.
+              </p>
+              <p>
+                Barisan siswa lain terlihat duduk di tribun dan mengikuti
+                suasana dari kejauhan.
+              </p>
+            </article>
+          </template>
+        </section>
         <!-- tentang -->
-        <div class="tentang-head" id="tentang">
+        <div class="tentang-head" id="tentang" data-fade>
           <h1>MPK 91</h1>
         </div>
-        <div class="tentang">
+        <div class="tentang" data-fade>
           <div class="tentang-foto">
             <img
               src="./assets/images/contents/Screenshot 2026-06-21 120342.png"
@@ -130,7 +335,7 @@
           </div>
         </div>
         <!-- jumlah anggota -->
-        <div class="anggota">
+        <div class="anggota" data-fade>
           <div class="j-anggota">
             <h1>32</h1>
             <p>Anggota</p>
@@ -140,23 +345,19 @@
             <p>Divisi</p>
           </div>
         </div>
-        <div class="vm-content">
+        <div class="vm-content" data-fade>
           <div class="visi">
             <h1>Visi</h1>
             <p>
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Culpa,
-              aliquid? Beatae enim, perspiciatis consectetur accusamus nemo
-              dignissimos iusto, alias dolorum, illum nesciunt quia rerum.
-              Natus, esse. Corrupti laboriosam unde perferendis!
+              Terwujudnya Majelis Perwakilan Kelas sebagai lembaga representatif yang berintegritas, kolaboratif, inovatif, dan adaptif dalam mewujudkan tata kelola organisasi yang aspiratif, berkualitas, dan berdaya saing. 
             </p>
           </div>
           <div class="misi">
             <h1>Misi</h1>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-              at voluptatibus facilis ipsum, a est alias assumenda natus
-              blanditiis iusto repellat non tempore nostrum sequi corrupti
-              magnam nemo tenetur rerum!
+              1. Menampung, mengolah dan menyampaikan aspirasi siswa kepada sekolah secara transparan serta menjembatani komunikasi yang harmonis antara siswa dengan pihak sekolah. <br>
+              2. Memperkuat sinergi antara MPK sebagai pengawas, OSIS sebagai pelaksana, dan siswa sebagai pemilik suara. Agar setiap kegiatan sekolah edukatif, terarah, dan akuntabel. <br>
+              3. Mengoptimalkan fungsi pengawasan MPK terhadap kinerja dan program kerja OSIS/MPK melalui solusi dan inovasi guna mencapai evaluasi yang efektif sehingga terciptanya ekosistem kerja yang produktif. 
             </p>
           </div>
         </div>
@@ -164,6 +365,7 @@
           class="activity-gallery"
           id="galeri"
           aria-labelledby="gallery-title"
+          data-fade
         >
           <div class="activity-gallery__heading">
             <div>
@@ -198,7 +400,7 @@
                   >
                     <img
                       class="activity-gallery__cover"
-                      src="./assets/images/background/main1.jpg"
+                      src="./assets/images/contents/porak1 (2).JPG"
                       alt="Foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
                       
                       data-position="center"
@@ -209,12 +411,12 @@
                     />
                     <span class="activity-gallery__count">3 foto</span>
                     <span class="activity-gallery__title"
-                      >Dokumentasi MPK 91</span
+                      >Porak</span
                     >
                   </button>
                   <div class="activity-gallery__photos" hidden>
                     <img
-                      src="./assets/images/contents/Screenshot 2026-06-21 120342.png"
+                      src="./assets/images/contents/porak1 (1).JPG"
                       alt="Bagian kiri foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
                      
                       data-position="center"
@@ -224,7 +426,7 @@
                       decoding="async"
                     />
                     <img
-                      src="./assets/images/background/main1.jpg"
+                      src="./assets/images/contents/porak1 (3).JPG"
                       alt="Bagian kanan foto kelompok MPK 91 di aula sekolah, digunakan sementara untuk pratinjau galeri."
                       
                       data-position="center"
@@ -397,6 +599,83 @@
         </section>
       </section>
     </div>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <img
+            class="site-footer__logo"
+            src="./assets/images/icons/LOGO MPK (1).png"
+            alt="Logo MPK 91"
+            width="911"
+            height="951"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="site-footer__identity">
+            <p class="site-footer__name">MPK 91</p>
+            <p class="site-footer__subtitle">Majelis Permusyawaratan Kelas</p>
+            <p class="site-footer__tagline">
+              Sampaikan ide atau masukanmu kepada MPK 91.
+            </p>
+            <ul class="site-footer__social" aria-label="Media sosial MPK 91">
+              <li>
+                <!-- TODO: ganti href="#" dengan link Instagram resmi MPK 91 -->
+                <a
+                  class="site-footer__social-link"
+                  href="#"
+                  aria-label="Instagram MPK 91"
+                >
+                  <i
+                    class="site-footer__social-icon"
+                    data-feather="instagram"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+              </li>
+              <li>
+                <!-- TODO: ganti href="#" dengan link TikTok resmi MPK 91 -->
+                <a
+                  class="site-footer__social-link"
+                  href="#"
+                  aria-label="TikTok MPK 91"
+                >
+                  <svg
+                    class="site-footer__social-icon"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <nav class="site-footer__nav" aria-label="Navigasi footer">
+          <h2 class="site-footer__nav-title">Jelajahi</h2>
+          <ul class="site-footer__links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="./divisi.html">Divisi</a></li>
+            <li><a href="#aspirasition">Kotak Aspirasi</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">
+          &copy; 2026 MPK 91 &middot; Majelis Permusyawaratan Kelas
+        </p>
+        <a class="site-footer__top" href="#beranda">
+          <span>Kembali ke atas</span>
+          <i data-feather="arrow-up" aria-hidden="true"></i>
+        </a>
+      </div>
+    </footer>
     <dialog
       class="gallery-lightbox"
       id="gallery-lightbox"
@@ -504,6 +783,41 @@
           aria-live="polite"
         ></p>
       </div>
+    </dialog>
+    <dialog
+      class="news-dialog"
+      id="news-dialog"
+      aria-labelledby="news-dialog-title"
+    >
+      <div class="news-dialog__bar">
+        <p class="news-dialog__label">Papan Informasi</p>
+        <button
+          type="button"
+          class="news-dialog__close"
+          id="news-dialog-close"
+        >
+          <span>Tutup</span>
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div
+        class="news-dialog__scroll"
+        id="news-dialog-scroll"
+        tabindex="-1"
+      ></div>
     </dialog>
   </body>
 </html>
