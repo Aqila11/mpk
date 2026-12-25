@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin MPK 91</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="index.html"><strong>MPK 91</strong><span>Admin</span></a>
+      <nav class="admin-tabs" aria-label="Panel admin">
+        <button type="button" class="admin-tab is-active" data-tab="home">Beranda</button>
+        <button type="button" class="admin-tab" data-tab="about">Tentang &amp; Visi Misi</button>
+        <button type="button" class="admin-tab" data-tab="announcements">Papan Informasi</button>
+        <button type="button" class="admin-tab" data-tab="albums">Galeri Kegiatan</button>
+        <button type="button" class="admin-tab" data-tab="divisions">Divisi</button>
+        <button type="button" class="admin-tab" data-tab="aspirations">Kotak Aspirasi</button>
+        <button type="button" class="admin-tab" data-tab="footer">Footer</button>
+      </nav>
+      <button type="button" id="logout-button" class="admin-logout">Keluar</button>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-header">
+        <div><p class="admin-kicker">Konten Website</p><h1 id="admin-title">Beranda</h1></div>
+        <div class="admin-stats"><span id="stat-announcements">0 berita</span><span id="stat-albums">0 album</span><span id="stat-divisions">0 divisi</span></div>
+      </header>
+
+      <section id="login-panel" class="login-panel">
+        <form id="login-form" class="login-form">
+          <h2>Masuk Admin</h2>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <button type="submit">Masuk</button>
+          <p id="login-message" class="admin-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div id="tabs-panels">
+          <div class="admin-panel" data-panel="home">
+            <div class="panel-heading"><div><p class="panel-label">Hero &amp; Statistik</p><h2>Beranda</h2></div></div>
+            <form class="editor-form settings-form" data-group="home"><div class="form-grid" data-settings-container></div><div class="form-actions"><button type="submit" class="primary-button">Simpan beranda</button></div><p class="editor-message"></p></form>
+          </div>
+
+          <div class="admin-panel" data-panel="about" hidden>
+            <div class="panel-heading"><div><p class="panel-label">Profil</p><h2>Tentang &amp; Visi Misi</h2></div></div>
+            <form class="editor-form settings-form" data-group="about"><div class="form-grid" data-settings-container></div><div class="form-actions"><button type="submit" class="primary-button">Simpan label tentang</button></div><p class="editor-message"></p></form>
+            <div id="content-list" class="data-list"></div>
+          </div>
+
+          <div class="admin-panel" data-panel="announcements" hidden>
+            <div class="panel-heading"><div><p class="panel-label">Pengumuman</p><h2>Papan Informasi</h2></div><button type="button" id="new-announcement" class="primary-button">Tambah berita</button></div>
+            <form class="editor-form settings-form" data-group="announcements"><div class="form-grid" data-settings-container></div><div class="form-actions"><button type="submit" class="primary-button">Simpan judul papan</button></div><p class="editor-message"></p></form>
+            <form id="announcement-form" class="editor-form" hidden>
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <label>Kategori<input name="category" placeholder="Pengumuman"></label>
+                <label>Urutan<input name="position" type="number" value="0"></label>
+                <label class="span-2">Judul<input name="title" maxlength="160" required></label>
+                <label class="span-2">Ringkasan<textarea name="excerpt" rows="2" maxlength="400"></textarea></label>
+                <label class="span-2">Isi berita<textarea name="body" rows="7" maxlength="10000"></textarea></label>
+                <label class="span-2">URL atau path gambar<input name="image_url" placeholder="./assets/images/... atau https://..."></label>
+                <label class="check-label"><input name="published" type="checkbox" checked> Tampilkan di website</label>
+              </div>
+              <div class="form-actions"><button type="button" class="secondary-button" data-cancel="announcement">Batal</button><button type="submit" class="primary-button">Simpan berita</button></div>
+              <p class="editor-message"></p>
+            </form>
+            <div id="announcement-list" class="data-list"></div>
+          </div>
+
+          <div class="admin-panel" data-panel="albums" hidden>
+            <div class="panel-heading"><div><p class="panel-label">Dokumentasi</p><h2>Galeri Kegiatan</h2></div><button type="button" id="new-album" class="primary-button">Tambah album</button></div>
+            <form class="editor-form settings-form" data-group="albums"><div class="form-grid" data-settings-container></div><div class="form-actions"><button type="submit" class="primary-button">Simpan judul galeri</button></div><p class="editor-message"></p></form>
+            <form id="album-form" class="editor-form" hidden>
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <label>Judul album<input name="title" maxlength="160" required></label>
+                <label>Urutan<input name="position" type="number" value="0"></label>
+                <label class="span-2">Deskripsi album<textarea name="description" rows="3" maxlength="1000"></textarea></label>
+                <label class="span-2">URL atau path sampul<input name="cover_url" placeholder="./assets/images/... atau https://..."></label>
+                <label class="check-label"><input name="published" type="checkbox" checked> Tampilkan di website</label>
+              </div>
+              <fieldset class="photo-editor"><legend>Foto album</legend><div id="album-photos"></div><button type="button" id="add-photo" class="secondary-button">Tambah foto</button></fieldset>
+              <div class="form-actions"><button type="button" class="secondary-button" data-cancel="album">Batal</button><button type="submit" class="primary-button">Simpan album</button></div>
+              <p class="editor-message"></p>
+            </form>
+            <div id="album-list" class="data-list"></div>
+          </div>
+
+          <div class="admin-panel" data-panel="divisions" hidden>
+            <div class="panel-heading"><div><p class="panel-label">Organisasi</p><h2>Divisi</h2></div><button type="button" id="new-division" class="primary-button">Tambah divisi</button></div>
+            <form id="division-form" class="editor-form" hidden>
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <label>Nama divisi<input name="title" maxlength="120" required></label>
+                <label>Subjudul<input name="subtitle" maxlength="120"></label>
+                <label>Urutan<input name="position" type="number" value="0"></label>
+                <label>URL atau path foto<input name="image_url" placeholder="./assets/images/... atau https://..."></label>
+                <label class="span-2">Deskripsi<textarea name="description" rows="4" maxlength="1000"></textarea></label>
+                <label class="span-2">URL atau path background<input name="background_url" placeholder="./assets/images/... atau https://..."></label>
+              </div>
+              <div class="form-actions"><button type="button" class="secondary-button" data-cancel="division">Batal</button><button type="submit" class="primary-button">Simpan divisi</button></div>
+              <p class="editor-message"></p>
+            </form>
+            <div id="division-list" class="data-list"></div>
+          </div>
+
+          <div class="admin-panel" data-panel="aspirations" hidden>
+            <div class="panel-heading"><div><p class="panel-label">Masukan Siswa</p><h2>Kotak Aspirasi</h2></div></div>
+            <div id="aspiration-list" class="data-list"></div>
+          </div>
+
+          <div class="admin-panel" data-panel="footer" hidden>
+            <div class="panel-heading"><div><p class="panel-label">Bagian Bawah</p><h2>Footer</h2></div></div>
+            <form class="editor-form settings-form" data-group="footer"><div class="form-grid" data-settings-container></div><div class="form-actions"><button type="submit" class="primary-button">Simpan footer</button></div><p class="editor-message"></p></form>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>

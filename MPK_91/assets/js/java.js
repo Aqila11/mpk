@@ -169,7 +169,8 @@ if (activityGallery) {
           end: () => `+=${getTravelDistance()}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.6,
+          // true, bukan angka: progres track tidak boleh tertinggal dari scroll saat pin dilepas.
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -182,16 +183,16 @@ if (activityGallery) {
       };
     },
   );
+
+  // Konten dinamis mengganti isi track; tanpa refresh, jarak pin memakai jumlah kartu lama.
+  window.addEventListener("content:ready", () => ScrollTrigger.refresh());
 }
 
 // Lightbox album: tiap kartu galeri menyimpan beberapa foto di dalam figure-nya.
 if (activityGallery) {
   const lightbox = document.querySelector("#gallery-lightbox");
-  const galleryTriggers = activityGallery.querySelectorAll(
-    ".activity-gallery__trigger",
-  );
 
-  if (lightbox && galleryTriggers.length) {
+  if (lightbox) {
     const lightboxTitle = lightbox.querySelector("#gallery-lightbox-title");
     const lightboxCounter = lightbox.querySelector("#gallery-lightbox-counter");
     const lightboxImage = lightbox.querySelector("#gallery-lightbox-image");
@@ -235,7 +236,9 @@ if (activityGallery) {
       lightboxImage.setAttribute("height", slide.height);
       lightboxImage.style.objectPosition = slide.position;
       lightboxCounter.textContent = `${activeIndex + 1} / ${slides.length}`;
-      lightboxCaption.textContent = slide.caption;
+      if (lightboxCaption) {
+        lightboxCaption.textContent = slide.caption;
+      }
       lightboxStatus.textContent = `Foto ${activeIndex + 1} dari ${slides.length}: ${slide.caption}`;
 
       const hasMultipleSlides = slides.length > 1;
@@ -345,8 +348,11 @@ if (activityGallery) {
       showSlide(0, 0, false);
     };
 
-    galleryTriggers.forEach((trigger) => {
-      trigger.addEventListener("click", () => openAlbum(trigger));
+    activityGallery.addEventListener("click", (event) => {
+      const trigger = event.target.closest(".activity-gallery__trigger");
+      if (trigger && activityGallery.contains(trigger)) {
+        openAlbum(trigger);
+      }
     });
 
     lightboxClose.addEventListener("click", () => lightbox.close());
@@ -455,7 +461,7 @@ if (activityGallery) {
 const newsDialog = document.querySelector("#news-dialog");
 const newsTriggers = document.querySelectorAll("[data-news-open]");
 
-if (newsDialog && newsTriggers.length) {
+if (newsDialog) {
   const newsScroll = newsDialog.querySelector("#news-dialog-scroll");
   const newsClose = newsDialog.querySelector("#news-dialog-close");
   let activeNewsTrigger = null;
